@@ -1,0 +1,232 @@
+[
+  {
+    "IsSelected": false,
+    "Id": 1,
+    "PatientName": "Ivan Ivanov",
+    "Barcode": "BC001",
+    "AnalysisDate": "2025-04-01T09:00:00",
+    "MedicalCard": "MC001",
+    "Gender": "Male",
+    "BirthDate": "1980-01-15T00:00:00",
+    "RegisteredDate": "2025-03-15T10:00:00",
+    "City": "Moscow",
+    "Address": "Lenina Street 10",
+    "Document": "Passport AA123456",
+    "Phone": "+7-495-1234567",
+    "Email": "ivan.ivanov@example.com",
+    "AnalysisHistory": [
+      {
+        "Date": "2025-04-01T09:00:00",
+        "Type": "Blood Test",
+        "Result": "Normal"
+      }
+    ]
+  },
+  {
+    "IsSelected": false,
+    "Id": 2,
+    "PatientName": "Petr Petrov",
+    "Barcode": "BC002",
+    "AnalysisDate": "2025-04-02T10:30:00",
+    "MedicalCard": "MC002",
+    "Gender": "Male",
+    "BirthDate": "1975-06-20T00:00:00",
+    "RegisteredDate": "2025-03-16T11:00:00",
+    "City": "Saint Petersburg",
+    "Address": "Nevsky Prospect 20",
+    "Document": "Passport BB654321",
+    "Phone": "+7-812-7654321",
+    "Email": "petr.petrov@example.com",
+    "AnalysisHistory": [
+      {
+        "Date": "2025-04-02T10:30:00",
+        "Type": "Urine Analysis",
+        "Result": "Slight deviations"
+      }
+    ]
+  },
+  {
+    "IsSelected": false,
+    "Id": 3,
+    "PatientName": "Sergey Sidorov",
+    "Barcode": "BC003",
+    "AnalysisDate": "2025-04-03T08:45:00",
+    "MedicalCard": "MC003",
+    "Gender": "Male",
+    "BirthDate": "1990-03-10T00:00:00",
+    "RegisteredDate": "2025-03-17T09:30:00",
+    "City": "Kazan",
+    "Address": "Bauman Street 5",
+    "Document": "Passport CC789012",
+    "Phone": "+7-843-9876543",
+    "Email": "sergey.sidorov@example.com",
+    "AnalysisHistory": [
+      {
+        "Date": "2025-04-03T08:45:00",
+        "Type": "X-ray",
+        "Result": "No pathology"
+      }
+    ]
+  },
+  {
+    "IsSelected": false,
+    "Id": 4,
+    "PatientName": "Alexey Smirnov",
+    "Barcode": "BC004",
+    "AnalysisDate": "2025-04-04T11:00:00",
+    "MedicalCard": "MC004",
+    "Gender": "Male",
+    "BirthDate": "1985-11-05T00:00:00",
+    "RegisteredDate": "2025-03-18T12:00:00",
+    "City": "Novosibirsk",
+    "Address": "Lenina Avenue 15",
+    "Document": "Passport DD345678",
+    "Phone": "+7-383-1122334",
+    "Email": "alexey.smirnov@example.com",
+    "AnalysisHistory": [
+      {
+        "Date": "2025-04-04T11:00:00",
+        "Type": "CT Scan",
+        "Result": "Normal"
+      }
+    ]
+  },
+  {
+    "IsSelected": false,
+    "Id": 5,
+    "PatientName": "Dmitry Volkov",
+    "Barcode": "BC005",
+    "AnalysisDate": "2025-04-05T14:15:00",
+    "MedicalCard": "MC005",
+    "Gender": "Male",
+    "BirthDate": "1978-09-12T00:00:00",
+    "RegisteredDate": "2025-03-19T08:00:00",
+    "City": "Yekaterinburg",
+    "Address": "Sovetskaya Street 7",
+    "Document": "Passport EE901234",
+    "Phone": "+7-343-5566778",
+    "Email": "dmitry.volkov@example.com",
+    "AnalysisHistory": [
+      {
+        "Date": "2025-04-05T14:15:00",
+        "Type": "MRI",
+        "Result": "Borderline"
+      }
+    ]
+  },
+  {
+    "IsSelected": false,
+    "Id": 6,
+    "PatientName": "Olga Kuznetsova",
+    "Barcode": "BC006",
+    "AnalysisDate": "2025-04-06T09:30:00",
+    "MedicalCard": "MC006",
+    "Gender": "Female",
+    "BirthDate": "1982-04-22T00:00:00",
+    "RegisteredDate": "2025-03-20T10:30:00",
+    "City": "Krasnodar",
+    "Address": "Kirova Street 33",
+    "Document": "Passport FF567890",
+    "Phone": "+7-861-9988776",
+    "Email": "olga.kuznetsova@example.com",
+    "AnalysisHistory": [
+      {
+        "Date": "2025-04-06T09:30:00",
+        "Type": "Blood Test",
+        "Result": "Normal"
+      }
+    ]
+  },
+  {
+    "IsSelected": false,
+    "Id": 7,
+    "PatientName": "Maria Ivanova",
+    "Barcode": "BC007",
+    "AnalysisDate": "2025-04-07T10:45:00",
+    "MedicalCard": "MC007",
+    "Gender": "Female",
+    "BirthDate": "1995-02-28T00:00:00",
+    "RegisteredDate": "2025-03-21T11:15:00",
+    "City": "Sochi",
+    "Address": "Pushkin Street 20",
+    "Document": "Passport GG123789",
+    "Phone": "+7-862-3344556",
+    "Email": "maria.ivanova@example.com",
+    "AnalysisHistory": [
+      {
+        "Date": "2025-04-07T10:45:00",
+        "Type": "Ultrasound",
+        "Result": "Normal"
+      }
+    ]
+  },
+  {
+    "IsSelected": false,
+    "Id": 8,
+    "PatientName": "Elena Petrova",
+    "Barcode": "BC008",
+    "AnalysisDate": "2025-04-08T08:00:00",
+    "MedicalCard": "MC008",
+    "Gender": "Female",
+    "BirthDate": "1988-07-14T00:00:00",
+    "RegisteredDate": "2025-03-22T09:00:00",
+    "City": "Vladivostok",
+    "Address": "Sovietskaya Street 25",
+    "Document": "Passport HH456123",
+    "Phone": "+7-423-6677889",
+    "Email": "elena.petrova@example.com",
+    "AnalysisHistory": [
+      {
+        "Date": "2025-04-08T08:00:00",
+        "Type": "ECG",
+        "Result": "Normal"
+      }
+    ]
+  },
+  {
+    "IsSelected": false,
+    "Id": 9,
+    "PatientName": "Andrey Fedorov",
+    "Barcode": "BC009",
+    "AnalysisDate": "2025-04-09T12:30:00",
+    "MedicalCard": "MC009",
+    "Gender": "Male",
+    "BirthDate": "1970-12-05T00:00:00",
+    "RegisteredDate": "2025-03-23T14:00:00",
+    "City": "Nizhny Novgorod",
+    "Address": "Gagarina Street 8",
+    "Document": "Passport II789012",
+    "Phone": "+7-831-3344556",
+    "Email": "andrey.fedorov@example.com",
+    "AnalysisHistory": [
+      {
+        "Date": "2025-04-09T12:30:00",
+        "Type": "X-ray",
+        "Result": "Normal"
+      }
+    ]
+  },
+  {
+    "IsSelected": false,
+    "Id": 10,
+    "PatientName": "Natalia Sokolova",
+    "Barcode": "BC010",
+    "AnalysisDate": "2025-04-10T15:00:00",
+    "MedicalCard": "MC010",
+    "Gender": "Female",
+    "BirthDate": "1992-11-11T00:00:00",
+    "RegisteredDate": "2025-03-24T16:00:00",
+    "City": "Rostov-on-Don",
+    "Address": "Gogol Street 12",
+    "Document": "Passport JJ345678",
+    "Phone": "+7-863-5566778",
+    "Email": "natalia.sokolova@example.com",
+    "AnalysisHistory": [
+      {
+        "Date": "2025-04-10T15:00:00",
+        "Type": "Laboratory Analysis",
+        "Result": "Borderline"
+      }
+    ]
+  }
+]

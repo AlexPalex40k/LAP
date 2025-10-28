@@ -1,0 +1,123 @@
+﻿<UserControl
+    x:Class="LAP.Warehouse.Views.WarehouseView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:lex="http://wpflocalizeextension.codeplex.com"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewModels="clr-namespace:LAP.Warehouse.ViewModels"
+    d:DesignHeight="850"
+    d:DesignWidth="1100"
+    lex:ResxLocalizationProvider.DefaultAssembly="LAP.Resources"
+    lex:ResxLocalizationProvider.DefaultDictionary="Dictionary"
+    d:DataContext="{d:DesignInstance Type=viewModels:WarehouseViewModel}"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/LAP.Resources;component/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    
+    <TabControl>
+        <TabItem Header="{lex:Loc ProductionWarehouse}">
+            <DataGrid
+                AutoGenerateColumns="False"
+                CanUserAddRows="False"
+                IsReadOnly="True"
+                ItemsSource="{Binding ProductionItems}"
+                SelectionMode="Single">
+                <DataGrid.Columns>
+                    <DataGridTextColumn
+                        Width="2*"
+                        Binding="{Binding Name}"
+                        Header="{lex:Loc WarehouseColumnName}" />
+                    <DataGridTextColumn
+                        Width="*"
+                        Binding="{Binding Category}"
+                        Header="{lex:Loc WarehouseColumnCategory}" />
+                    <DataGridTextColumn
+                        Width="Auto"
+                        Binding="{Binding Quantity}"
+                        Header="{lex:Loc WarehouseColumnQuantity}" />
+                    <DataGridTextColumn
+                        Width="Auto"
+                        Binding="{Binding Unit}"
+                        Header="{lex:Loc WarehouseColumnUnit}" />
+                    <DataGridTextColumn
+                        Width="*"
+                        Binding="{Binding Location}"
+                        Header="{lex:Loc WarehouseColumnLocation}" />
+                    <DataGridTextColumn
+                        Width="Auto"
+                        Binding="{Binding LastDelivery, StringFormat=d}"
+                        Header="{lex:Loc WarehouseColumnLastDelivery}" />
+                    <DataGridTextColumn
+                        Width="Auto"
+                        Binding="{Binding NextReorder, StringFormat=d}"
+                        Header="{lex:Loc WarehouseColumnNextReorder}" />
+                    <DataGridTextColumn
+                        Width="2*"
+                        Binding="{Binding Comment}"
+                        Header="{lex:Loc WarehouseColumnComment}" />
+                </DataGrid.Columns>
+                <DataGrid.CellStyle>
+                    <Style TargetType="DataGridCell">
+                        <Setter Property="VerticalAlignment" Value="Center" />
+                        <Setter Property="HorizontalAlignment" Value="Center" />
+                    </Style>
+                </DataGrid.CellStyle>
+            </DataGrid>
+        </TabItem>
+
+        <TabItem Header="{ lex:Loc SupplyWarehouse}">
+            <DataGrid
+                AutoGenerateColumns="False"
+                CanUserAddRows="False"
+                IsReadOnly="True"
+                ItemsSource="{Binding ProcurementItems}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn
+                        Width="2*"
+                        Binding="{Binding Name}"
+                        Header="{lex:Loc WarehouseColumnName}" />
+                    <DataGridTextColumn
+                        Width="*"
+                        Binding="{Binding Category}"
+                        Header="{lex:Loc WarehouseColumnCategory}" />
+                    <DataGridTextColumn
+                        Width="Auto"
+                        Binding="{Binding Quantity}"
+                        Header="{lex:Loc WarehouseColumnQuantity}" />
+                    <DataGridTextColumn
+                        Width="Auto"
+                        Binding="{Binding Unit}"
+                        Header="{lex:Loc WarehouseColumnUnit}" />
+                    <DataGridTextColumn
+                        Width="*"
+                        Binding="{Binding Location}"
+                        Header="{lex:Loc WarehouseColumnLocation}" />
+                    <DataGridTextColumn
+                        Width="Auto"
+                        Binding="{Binding LastDelivery, StringFormat=d}"
+                        Header="{lex:Loc WarehouseColumnLastDelivery}" />
+                    <DataGridTextColumn
+                        Width="Auto"
+                        Binding="{Binding NextReorder, StringFormat=d}"
+                        Header="{lex:Loc WarehouseColumnNextReorder}" />
+                    <DataGridTextColumn
+                        Width="2*"
+                        Binding="{Binding Comment}"
+                        Header="{lex:Loc WarehouseColumnComment}" />
+                </DataGrid.Columns>
+                <DataGrid.CellStyle>
+                    <Style TargetType="DataGridCell">
+                        <Setter Property="VerticalAlignment" Value="Center" />
+                        <Setter Property="HorizontalAlignment" Value="Center" />
+                    </Style>
+                </DataGrid.CellStyle>
+            </DataGrid>
+        </TabItem>
+    </TabControl>
+</UserControl>

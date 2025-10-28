@@ -1,0 +1,34 @@
+[
+  {
+    "IsSelected": true,
+    "Id": 0,
+    "Name": "Гематологический Анализатор",
+    "ConnectionType": 0,
+    "DeviceType": 1,
+    "IPAddress": "",
+    "Port": "9010",
+    "UsbPort": "",
+    "BaudRate": "",
+    "DataBits": "",
+    "Parity": "",
+    "StopBits": "",
+    "FlowControl": "",
+    "DisplayName": "Гематологический Анализатsор"
+  },
+  {
+    "IsSelected": true,
+    "Id": 0,
+    "Name": "Гематологический Анализатор",
+    "ConnectionType": 0,
+    "DeviceType": 0,
+    "IPAddress": "",
+    "Port": "",
+    "UsbPort": "",
+    "BaudRate": "",
+    "DataBits": "",
+    "Parity": "",
+    "StopBits": "",
+    "FlowControl": "",
+    "DisplayName": "Гематологический Анализатор"
+  }
+]
