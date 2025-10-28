@@ -1,0 +1,75 @@
+[
+  {
+    "TitleRu": "Сводка производительности",
+    "TitleEn": "Production Overview",
+    "DescriptionRu": "Ключевые показатели эффективности за последние 30 дней.",
+    "DescriptionEn": "Key efficiency indicators for the past 30 days.",
+    "Metrics": [
+      {
+        "NameRu": "Среднее время цикла",
+        "NameEn": "Average Cycle Time",
+        "Value": "5 м 20 сек",
+        "CommentaryRu": "Снижение на 8% по сравнению с прошлым месяцем.",
+        "CommentaryEn": "Down by 8% versus previous month."
+      },
+      {
+        "NameRu": "Загрузка оборудования",
+        "NameEn": "Equipment Utilization",
+        "Value": "87%",
+        "CommentaryRu": "Стабильность выше порогового значения.",
+        "CommentaryEn": "Stability above the target threshold."
+      },
+      {
+        "NameRu": "Доля дефектов",
+        "NameEn": "Defect Rate",
+        "Value": "1.2%",
+        "CommentaryRu": "Рост связан с вводом новой линии.",
+        "CommentaryEn": "Increase linked to new line commissioning."
+      }
+    ]
+  },
+  {
+    "TitleRu": "Лабораторные SLA",
+    "TitleEn": "Laboratory SLAs",
+    "DescriptionRu": "Показатели своевременности выполнения исследований.",
+    "DescriptionEn": "Timeliness metrics for laboratory studies.",
+    "Metrics": [
+      {
+        "NameRu": "Исследования в срок",
+        "NameEn": "On-Time Studies",
+        "Value": "94%",
+        "CommentaryRu": "Цель на квартал: 96%.",
+        "CommentaryEn": "Quarter target: 96%."
+      },
+      {
+        "NameRu": "Средний TAT",
+        "NameEn": "Average TAT",
+        "Value": "9 ч 15 мин",
+        "CommentaryRu": "Снижен на 40 минут по сравнению с прошлым месяцем.",
+        "CommentaryEn": "Reduced by 40 minutes month-over-month."
+      }
+    ]
+  },
+  {
+    "TitleRu": "Финансовые показатели",
+    "TitleEn": "Financial Highlights",
+    "DescriptionRu": "Обновление по выручке и экономии затрат.",
+    "DescriptionEn": "Update on revenue and cost savings.",
+    "Metrics": [
+      {
+        "NameRu": "Выручка",
+        "NameEn": "Revenue",
+        "Value": "12.4 млн ₽",
+        "CommentaryRu": "Рост на 6% благодаря новым контрактам.",
+        "CommentaryEn": "Increase of 6% driven by new contracts."
+      },
+      {
+        "NameRu": "Экономия",
+        "NameEn": "Cost Savings",
+        "Value": "1.1 млн ₽",
+        "CommentaryRu": "Оптимизация закупок реагентов.",
+        "CommentaryEn": "Reagent procurement optimization."
+      }
+    ]
+  }
+]

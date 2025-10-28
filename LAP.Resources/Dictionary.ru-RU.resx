@@ -1,0 +1,637 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Actions" xml:space="preserve">
+    <value>Действия</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Добавить</value>
+  </data>
+  <data name="AddAnalysis" xml:space="preserve">
+    <value>Добавить анализ</value>
+  </data>
+  <data name="AddColumn" xml:space="preserve">
+    <value>Добавить колонку</value>
+  </data>
+  <data name="AddDevice" xml:space="preserve">
+    <value>Добавить устройство</value>
+  </data>
+  <data name="AddManually" xml:space="preserve">
+    <value>Добавить вручную</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Адрес</value>
+  </data>
+  <data name="AddRow" xml:space="preserve">
+    <value>Добавить строку</value>
+  </data>
+  <data name="AddTable" xml:space="preserve">
+    <value>Добавить таблицу</value>
+  </data>
+  <data name="AddText" xml:space="preserve">
+    <value>Добавить текст</value>
+  </data>
+  <data name="AnalyticsTab" xml:space="preserve">
+    <value>Аналитика</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="BaudRate" xml:space="preserve">
+    <value>Скорость передачи (Baud rate)</value>
+  </data>
+  <data name="Biomaterial" xml:space="preserve">
+    <value>Биоматериал</value>
+  </data>
+  <data name="BiomaterialReceptionHistory" xml:space="preserve">
+    <value>История приема биоматериала</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>Город</value>
+  </data>
+  <data name="CollectionTime" xml:space="preserve">
+    <value>Время сбора</value>
+  </data>
+  <data name="Column" xml:space="preserve">
+    <value>Колонка</value>
+  </data>
+  <data name="ConnectElement" xml:space="preserve">
+    <value>Соединить элемент</value>
+  </data>
+  <data name="Contacts" xml:space="preserve">
+    <value>Контакты</value>
+  </data>
+  <data name="ConvertButton" xml:space="preserve">
+    <value>Преобразовать</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Создан</value>
+  </data>
+  <data name="Customer" xml:space="preserve">
+    <value>Заказчик</value>
+  </data>
+  <data name="DataBits" xml:space="preserve">
+    <value>Биты данных (TestData Bits)</value>
+  </data>
+  <data name="DataItemsCannotBeConnected" xml:space="preserve">
+    <value>Данные нельзя подключать между собой.</value>
+  </data>
+  <data name="DataSavedText" xml:space="preserve">
+    <value>Данные успешно сохранены!</value>
+  </data>
+  <data name="DataTab" xml:space="preserve">
+    <value>Данные</value>
+  </data>
+  <data name="DateOfBirth" xml:space="preserve">
+    <value>Дата рождения</value>
+  </data>
+  <data name="DateReceived" xml:space="preserve">
+    <value>Дата получения</value>
+  </data>
+  <data name="DeleteElement" xml:space="preserve">
+    <value>Удалить элемент</value>
+  </data>
+  <data name="DeleteTable" xml:space="preserve">
+    <value>Удалить таблицу</value>
+  </data>
+  <data name="Department" xml:space="preserve">
+    <value>Департамент</value>
+  </data>
+  <data name="DetectedFormat" xml:space="preserve">
+    <value>Обнаруженный формат</value>
+  </data>
+  <data name="DeviceList" xml:space="preserve">
+    <value>Список устройств</value>
+  </data>
+  <data name="DeviceName" xml:space="preserve">
+    <value>Название устройства</value>
+  </data>
+  <data name="DevicesTab" xml:space="preserve">
+    <value>Устройства</value>
+  </data>
+  <data name="DeviceType" xml:space="preserve">
+    <value>Тип устройства</value>
+  </data>
+  <data name="Document" xml:space="preserve">
+    <value>Документ</value>
+  </data>
+  <data name="DocumentationTab" xml:space="preserve">
+    <value>Документация</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>Экспорт</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>Файл</value>
+  </data>
+  <data name="FindDevice" xml:space="preserve">
+    <value>Найти устройство</value>
+  </data>
+  <data name="FlowControl" xml:space="preserve">
+    <value>Управление потоком (Flow Control)</value>
+  </data>
+  <data name="FullName" xml:space="preserve">
+    <value>ФИО</value>
+  </data>
+  <data name="Gender" xml:space="preserve">
+    <value>Пол</value>
+  </data>
+  <data name="History" xml:space="preserve">
+    <value>История</value>
+  </data>
+  <data name="IncorrectElements" xml:space="preserve">
+    <value>Неправильные элементы для соединения</value>
+  </data>
+  <data name="IPAddress" xml:space="preserve">
+    <value>IP-адрес</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="LoadFileButton" xml:space="preserve">
+    <value>Загрузить файл</value>
+  </data>
+  <data name="Mail" xml:space="preserve">
+    <value>Почта</value>
+  </data>
+  <data name="MedicalCard" xml:space="preserve">
+    <value>Медицинская карта</value>
+  </data>
+  <data name="NetworkDevice" xml:space="preserve">
+    <value>Сетевое устройство</value>
+  </data>
+  <data name="NewDevice" xml:space="preserve">
+    <value>Новое устройство</value>
+  </data>
+  <data name="NewDocumentType" xml:space="preserve">
+    <value>Добавить тип документа</value>
+  </data>
+  <data name="NewPatient" xml:space="preserve">
+    <value>Новый пациент</value>
+  </data>
+  <data name="NewText" xml:space="preserve">
+    <value>Новый текст</value>
+  </data>
+  <data name="NotEnoughConnections" xml:space="preserve">
+    <value>Недостаточно соединений для выполнения рабочего процесса.</value>
+  </data>
+  <data name="ObtainedResults" xml:space="preserve">
+    <value>Полученные результаты</value>
+  </data>
+  <data name="Parity" xml:space="preserve">
+    <value>Четность (Parity)</value>
+  </data>
+  <data name="Patient" xml:space="preserve">
+    <value>Пациент</value>
+  </data>
+  <data name="PatientData" xml:space="preserve">
+    <value>Данные пациента</value>
+  </data>
+  <data name="PatientHistory" xml:space="preserve">
+    <value>История пациента</value>
+  </data>
+  <data name="PatientsTab" xml:space="preserve">
+    <value>Пациенты</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>Телефон</value>
+  </data>
+  <data name="Port" xml:space="preserve">
+    <value>Порт</value>
+  </data>
+  <data name="Print" xml:space="preserve">
+    <value>Печать</value>
+  </data>
+  <data name="Priority" xml:space="preserve">
+    <value>Приоритет</value>
+  </data>
+  <data name="ProcessProperties" xml:space="preserve">
+    <value>Свойства процесса</value>
+  </data>
+  <data name="ProcessNumber" xml:space="preserve">
+    <value>Процесс №</value>
+  </data>
+  <data name="ProductionTab" xml:space="preserve">
+    <value>Производство</value>
+  </data>
+  <data name="ReferralNumber" xml:space="preserve">
+    <value>Номер направления</value>
+  </data>
+  <data name="Registered" xml:space="preserve">
+    <value>Зарегистрирован</value>
+  </data>
+  <data name="Requested" xml:space="preserve">
+    <value>Запрошено</value>
+  </data>
+  <data name="Results" xml:space="preserve">
+    <value>Результаты</value>
+  </data>
+  <data name="Run" xml:space="preserve">
+    <value>Запустить</value>
+  </data>
+  <data name="Sample" xml:space="preserve">
+    <value>Образец</value>
+  </data>
+  <data name="SampleNumber" xml:space="preserve">
+    <value>№ Образца</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="Scan" xml:space="preserve">
+    <value>Сканировать</value>
+  </data>
+  <data name="ScanSample" xml:space="preserve">
+    <value>Сканирование образца</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Поиск</value>
+  </data>
+  <data name="SelectHL7ASTMFile" xml:space="preserve">
+    <value>Выберите файл HL7 или ASTM</value>
+  </data>
+  <data name="SettingsTab" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="StopBits" xml:space="preserve">
+    <value>Стоп-биты (Stop Bits)</value>
+  </data>
+  <data name="TemplateName" xml:space="preserve">
+    <value>Имя шаблона</value>
+  </data>
+  <data name="ToWorkflow" xml:space="preserve">
+    <value>В процесс</value>
+  </data>
+  <data name="Transfer" xml:space="preserve">
+    <value>Передача данных</value>
+  </data>
+  <data name="TurnOff" xml:space="preserve">
+    <value>Выключить</value>
+  </data>
+  <data name="TurnOn" xml:space="preserve">
+    <value>Включить</value>
+  </data>
+  <data name="UsbDevice" xml:space="preserve">
+    <value>USB устройство</value>
+  </data>
+  <data name="UsbPort" xml:space="preserve">
+    <value>Выберите порт</value>
+  </data>
+  <data name="WorkflowTab" xml:space="preserve">
+    <value>Процессы</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Статус</value>
+  </data>
+  <data name="StartTime" xml:space="preserve">
+    <value>Время запуска</value>
+  </data>
+  <data name="EndTime" xml:space="preserve">
+    <value>Время окончания</value>
+  </data>
+  <data name="TimeLeft" xml:space="preserve">
+    <value>Времени осталось</value>
+  </data>
+  <data name="Employees" xml:space="preserve">
+    <value>Сотрудники</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Описание</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Тип</value>
+  </data>
+  <data name="ProductGroup" xml:space="preserve">
+    <value>Группа товаров</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Дата</value>
+  </data>
+  <data name="SalesItem" xml:space="preserve">
+    <value>Предмет продажи</value>
+  </data>
+  <data name="InventoryNumber" xml:space="preserve">
+    <value>Инвентарный номер</value>
+  </data>
+  <data name="InventoryItem" xml:space="preserve">
+    <value>Инвентарный предмет</value>
+  </data>
+  <data name="OUM" xml:space="preserve">
+    <value>ОУМ</value>
+  </data>
+  <data name="Production" xml:space="preserve">
+    <value>Производство</value>
+  </data>
+  <data name="Inventory" xml:space="preserve">
+    <value>Инвентарь</value>
+  </data>
+  <data name="Patients" xml:space="preserve">
+    <value>Пациенты</value>
+  </data>
+  <data name="Purchase" xml:space="preserve">
+    <value>Закупка</value>
+  </data>
+  <data name="Attributes" xml:space="preserve">
+    <value>Атрибуты</value>
+  </data>
+  <data name="StartProcess" xml:space="preserve">
+    <value>Старт процесса</value>
+  </data>
+  <data name="SaturationOfProductRange" xml:space="preserve">
+    <value>Насыщенность товарного ассортимента</value>
+  </data>
+  <data name="ActiveSubstance" xml:space="preserve">
+    <value>Действующее вещество</value>
+  </data>
+  <data name="MedicinalFormula" xml:space="preserve">
+    <value>Лекарственная формула</value>
+  </data>
+  <data name="Manufacturer" xml:space="preserve">
+    <value>Изготовитель</value>
+  </data>
+  <data name="AdditionalPackForProduction" xml:space="preserve">
+    <value>Дополнительная упаковка для производства</value>
+  </data>
+  <data name="AllowedProductionDeviation" xml:space="preserve">
+    <value>Допустимое отклонение производства (%)</value>
+  </data>
+  <data name="DefaultProductionQuantity" xml:space="preserve">
+    <value>Количество продукции по умолчанию</value>
+  </data>
+  <data name="UseForTimeRegistration" xml:space="preserve">
+    <value>Используется для регистрации времени</value>
+  </data>
+  <data name="ProductionRemarks" xml:space="preserve">
+    <value>Производственные замечания</value>
+  </data>
+  <data name="NewProcess" xml:space="preserve">
+    <value>Новый процесс</value>
+  </data>
+  <data name="Antibacterial" xml:space="preserve">
+    <value>Антибактериальные</value>
+  </data>
+  <data name="DigestiveTract" xml:space="preserve">
+    <value>ЖКТ</value>
+  </data>
+  <data name="Vitamins" xml:space="preserve">
+    <value>Витамины</value>
+  </data>
+  <data name="LaboratoryTab" xml:space="preserve">
+    <value>Лаборатория</value>
+  </data>
+  <data name="SeeLogFileForDetails" xml:space="preserve">
+    <value>Подробности смотри в лог-файле</value>
+  </data>
+  <data name="UnexpectedErrorOccurred" xml:space="preserve">
+    <value>Произошла непредвиденная ошибка</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Ошибка</value>
+  </data>
+  <data name="LanguageName_ru-RU" xml:space="preserve">
+    <value>Русский</value>
+  </data>
+  <data name="LanguageName_en-US" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="TableSizes" xml:space="preserve">
+    <value>Размеры таблицы</value>
+  </data>
+  <data name="Analyzer" xml:space="preserve">
+    <value>Анализатор</value>
+  </data>
+  <data name="NoConnectionsYet" xml:space="preserve">
+    <value>Нет подключений</value>
+  </data>
+  <data name="WeHaveConnectionsRunning" xml:space="preserve">
+    <value>Найдено {0} соединений. Запуск...</value>
+  </data>
+  <data name="Device" xml:space="preserve">
+    <value>Устройство</value>
+  </data>
+  <data name="Action" xml:space="preserve">
+    <value>Действие</value>
+  </data>
+  <data name="Data" xml:space="preserve">
+    <value>Данные</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Неизвестно</value>
+  </data>
+  <data name="FirstElementSelectedDoubleClickAnotherElementToConnect" xml:space="preserve">
+    <value>Первый элемент выбран. Дважды щелкните другой элемент для подключения</value>
+  </data>
+  <data name="CannotConnectTheSameElementToItself" xml:space="preserve">
+    <value>Невозможно соединить один и тот же элемент</value>
+  </data>
+  <data name="CannotCreateConnectionBetweenIdenticalElements" xml:space="preserve">
+    <value>Невозможно создать связь между идентичными элементами</value>
+  </data>
+  <data name="NoCanvasReferenceToDrawOn" xml:space="preserve">
+    <value>Нет ссылки на холст для рисования</value>
+  </data>
+  <data name="ConnectionCreated" xml:space="preserve">
+    <value>Соединение создано</value>
+  </data>
+  <data name="NewDocument" xml:space="preserve">
+    <value>Новый документ</value>
+  </data>
+  <data name="LaboratoryResults" xml:space="preserve">
+    <value>Лабораторные результаты</value>
+  </data>
+  <data name="MainTitle" xml:space="preserve">
+    <value>Платформа автоматизации лабораторий</value>
+  </data>
+  <data name="MainMenuMainTextBlock" xml:space="preserve">
+    <value>ПЛАТФОРМА
+АВТОМАТИЗАЦИИ
+ЛАБОРАТОРИИ</value>
+  </data>
+  <data name="ReportingTab" xml:space="preserve">
+    <value>Отчетность</value>
+  </data>
+  <data name="Reporting" xml:space="preserve">
+    <value>Отчетность</value>
+  </data>
+  <data name="WarehouseTab" xml:space="preserve">
+    <value>Склад/Запасы</value>
+  </data>
+  <data name="Warehouse" xml:space="preserve">
+    <value>Склад/Запасы</value>
+  </data>
+  <data name="WarehouseColumnName" xml:space="preserve">
+    <value>Наименование</value>
+  </data>
+  <data name="WarehouseColumnCategory" xml:space="preserve">
+    <value>Категория</value>
+  </data>
+  <data name="WarehouseColumnQuantity" xml:space="preserve">
+    <value>Количество</value>
+  </data>
+  <data name="WarehouseColumnUnit" xml:space="preserve">
+    <value>Ед. изм.</value>
+  </data>
+  <data name="WarehouseColumnLocation" xml:space="preserve">
+    <value>Локация</value>
+  </data>
+  <data name="WarehouseColumnLastDelivery" xml:space="preserve">
+    <value>Последняя поставка</value>
+  </data>
+  <data name="WarehouseColumnNextReorder" xml:space="preserve">
+    <value>Следующее пополнение</value>
+  </data>
+  <data name="WarehouseColumnComment" xml:space="preserve">
+    <value>Комментарий</value>
+  </data>
+  <data name="ProcessIsStarted" xml:space="preserve">
+    <value>Процесс запущен</value>
+  </data>
+  <data name="StubMessage" xml:space="preserve">
+    <value>(нет).</value>
+  </data>
+  <data name="Stub" xml:space="preserve">
+    <value>Заглушка</value>
+  </data>
+  <data name="ProductionWarehouse" xml:space="preserve">
+    <value>Склад производства</value>
+  </data>
+  <data name="SupplyWarehouse" xml:space="preserve">
+    <value>Склад закупок</value>
+  </data>
+  <data name="Configuration with enabled modules is not found" xml:space="preserve">
+    <value>Конфигурация с включенными модулями не найдена.</value>
+  </data>
+  <data name="Unsupported menu item" xml:space="preserve">
+    <value>Неподдерживаемый пункт меню</value>
+  </data>
+  <data name="Deserialization error" xml:space="preserve">
+    <value>Ошибка при десериализации</value>
+  </data>
+  <data name="SettingsTabTitle" xml:space="preserve">
+    <value>Описание проекта</value>
+  </data>
+  <data name="SettingsTabDescription" xml:space="preserve">
+    <value>Проект LAP — модульное WPF‑приложение (.NET 8) для демонстрации производственных процессов лаборатории. Код разделён на независимые модули, которые можно включать/исключать через конфигурацию.
+
+Особенность архитектуры: использование UI Binding-а для передачи контролов и окон в родительский ViewModel и последующего использования ContentControl в родительском View.</value>
+  </data>
+</root>

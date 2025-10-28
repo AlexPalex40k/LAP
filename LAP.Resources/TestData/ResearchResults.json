@@ -1,0 +1,32 @@
+[
+  {
+    "Parameter": "Hemoglobin",
+    "Value": "142",
+    "Unit": "g/L",
+    "ReferenceRange": "130–170"
+  },
+  {
+    "Parameter": "Glucose",
+    "Value": "5.3",
+    "Unit": "mmol/L",
+    "ReferenceRange": "3.9–6.1"
+  },
+  {
+    "Parameter": "Cholesterol",
+    "Value": "4.8",
+    "Unit": "mmol/L",
+    "ReferenceRange": "<5.0"
+  },
+  {
+    "Parameter": "Creatinine",
+    "Value": "88",
+    "Unit": "µmol/L",
+    "ReferenceRange": "62–115"
+  },
+  {
+    "Parameter": "ALT (Alanine aminotransferase)",
+    "Value": "32",
+    "Unit": "U/L",
+    "ReferenceRange": "0–41"
+  }
+]

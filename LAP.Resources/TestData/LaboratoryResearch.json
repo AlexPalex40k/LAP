@@ -1,0 +1,122 @@
+[
+  {
+    "Id": 1,
+    "SampleNumber": "SN001",
+    "Created": "2025-04-01T08:30:00",
+    "Biomaterial": "Кровь",
+    "Priority": "Высокий",
+    "Department": "Гематология",
+    "Requested": "Общий анализ крови",
+    "ObtainedResults": "Нормальные показатели",
+    "History": "Первичный анализ",
+    "IsSelected": true
+  },
+  {
+    "Id": 2,
+    "SampleNumber": "SN002",
+    "Created": "2025-04-01T09:15:00",
+    "Biomaterial": "Моча",
+    "Priority": "Средний",
+    "Department": "Неврология",
+    "Requested": "Анализ мочи",
+    "ObtainedResults": "Легкие отклонения",
+    "History": "Повторный анализ",
+    "IsSelected": true
+  },
+  {
+    "Id": 3,
+    "SampleNumber": "SN003",
+    "Created": "2025-04-01T10:00:00",
+    "Biomaterial": "Слюна",
+    "Priority": "Низкий",
+    "Department": "Отоларингология",
+    "Requested": "Бактериологический посев",
+    "ObtainedResults": "Без патологии",
+    "History": "Профилактический тест",
+    "IsSelected": false
+  },
+  {
+    "Id": 4,
+    "SampleNumber": "SN004",
+    "Created": "2025-04-01T10:45:00",
+    "Biomaterial": "Кровь",
+    "Priority": "Высокий",
+    "Department": "Кардиология",
+    "Requested": "Липидограмма",
+    "ObtainedResults": "Нормальные уровни",
+    "History": "Повторное исследование",
+    "IsSelected": false
+  },
+  {
+    "Id": 5,
+    "SampleNumber": "SN005",
+    "Created": "2025-04-01T11:30:00",
+    "Biomaterial": "Моча",
+    "Priority": "Средний",
+    "Department": "Урология",
+    "Requested": "Общий анализ мочи",
+    "ObtainedResults": "Незначительные отклонения",
+    "History": "Ежедневное обследование",
+    "IsSelected": false
+  },
+  {
+    "Id": 6,
+    "SampleNumber": "SN006",
+    "Created": "2025-04-01T12:15:00",
+    "Biomaterial": "Кровь",
+    "Priority": "Высокий",
+    "Department": "Эндокринология",
+    "Requested": "Глюкозотолерантный тест",
+    "ObtainedResults": "Пограничные значения",
+    "History": "Скрининг",
+    "IsSelected": false
+  },
+  {
+    "Id": 7,
+    "SampleNumber": "SN007",
+    "Created": "2025-04-01T13:00:00",
+    "Biomaterial": "Кровь",
+    "Priority": "Низкий",
+    "Department": "Иммунология",
+    "Requested": "Определение иммуноглобулинов",
+    "ObtainedResults": "Нормальные показатели",
+    "History": "Первичное обследование",
+    "IsSelected": false
+  },
+  {
+    "Id": 8,
+    "SampleNumber": "SN008",
+    "Created": "2025-04-01T13:45:00",
+    "Biomaterial": "Моча",
+    "Priority": "Средний",
+    "Department": "Нефрология",
+    "Requested": "Биохимический анализ мочи",
+    "ObtainedResults": "Легкие отклонения",
+    "History": "Профилактическое обследование",
+    "IsSelected": false
+  },
+  {
+    "Id": 9,
+    "SampleNumber": "SN009",
+    "Created": "2025-04-01T14:30:00",
+    "Biomaterial": "Кровь",
+    "Priority": "Высокий",
+    "Department": "Гематология",
+    "Requested": "Исследование свертываемости",
+    "ObtainedResults": "Норма",
+    "History": "Контрольный анализ",
+    "IsSelected": false
+  },
+  {
+    "Id": 10,
+    "SampleNumber": "SN010",
+    "Created": "2025-04-01T15:15:00",
+    "Biomaterial": "Кровь",
+    "Priority": "Средний",
+    "Department": "Диабетология",
+    "Requested": "Глюкоза крови",
+    "ObtainedResults": "Пограничные значения",
+    "History": "Регулярное обследование",
+    "IsSelected": false
+  }
+]
