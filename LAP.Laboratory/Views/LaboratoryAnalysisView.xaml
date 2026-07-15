@@ -1,0 +1,254 @@
+﻿<UserControl
+    x:Class="LAP.Laboratory.Views.LaboratoryAnalysisView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resources="clr-namespace:LAP.Resources;assembly=LAP.Resources"
+    d:DesignHeight="850"
+    d:DesignWidth="1100"
+    xmlns:lex="http://wpflocalizeextension.codeplex.com"
+    lex:ResxLocalizationProvider.DefaultAssembly="LAP.Resources"
+    lex:ResxLocalizationProvider.DefaultDictionary="Dictionary"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/LAP.Resources;component/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel
+            Grid.Row="0"
+            Margin="10"
+            Orientation="Horizontal">
+            <Button
+                x:Name="BackButton"
+                Width="100"
+                Margin="0,0,10,0"
+                HorizontalAlignment="Left"
+                Command="{Binding BackCommand}"
+                Style="{StaticResource TextLikeButton}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock
+                        Margin="0,0,5,0"
+                        Text="⬅" />
+                    <TextBlock Text="{lex:Loc Back}" />
+                </StackPanel>
+            </Button>
+        </StackPanel>
+
+        <StackPanel
+            Grid.Row="0"
+            x:Name="SuccessMessagePanel"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Visibility="Collapsed">
+            <!--TODO WTF this TextBlock-->
+            <TextBlock
+                x:Name="SuccessText"
+                FontSize="18"
+                FontWeight="Bold"
+                Foreground="#92cca8"
+                Opacity="0"
+                Text="{x:Static resources:Dictionary.DataSavedText}" />
+        </StackPanel>
+
+        <StackPanel
+            Grid.Row="0"
+            Margin="10"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal">
+            <Button
+                x:Name="SaveButton"
+                Width="110"
+                Margin="10,0,8,0"
+                HorizontalAlignment="Left"
+                Command="{Binding SaveCommand}"
+                Style="{StaticResource TextLikeButton}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock
+                        Margin="0,0,5,0"
+                        Text="💾" />
+                    <TextBlock Text="{lex:Loc Save}" />
+                </StackPanel>
+            </Button>
+        </StackPanel>
+
+        <GroupBox
+            Grid.Row="1"
+            Style="{StaticResource FlatGroupBoxStyle}">
+            <GroupBox.Header>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="🧪" Style="{StaticResource TextBlockHeaderStyle}"></TextBlock>
+                    <TextBlock
+                        Style="{StaticResource TextBlockHeaderStyle}"
+                        Text="{x:Static resources:Dictionary.Sample}" />
+                </StackPanel>
+            </GroupBox.Header>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Orientation="Horizontal">
+                    <TextBlock
+                        Style="{StaticResource TextBlockLabelStyle}"
+                        Text="{lex:Loc SampleNumber}" />
+                    <Viewbox
+                        Width="25"
+                        Height="24"
+                        Margin="5,0">
+                        <Canvas
+                            Width="25"
+                            Height="24">
+                            <Rectangle
+                                Canvas.Left="0"
+                                Width="1"
+                                Height="25"
+                                Fill="#92b6cc" />
+                            <Rectangle
+                                Canvas.Left="0"
+                                Width="4"
+                                Height="25"
+                                Fill="#92b6cc" />
+                            <Rectangle
+                                Canvas.Left="6"
+                                Width="2"
+                                Height="25"
+                                Fill="#92b6cc" />
+                            <Rectangle
+                                Canvas.Left="10"
+                                Width="3"
+                                Height="25"
+                                Fill="#92b6cc" />
+                            <Rectangle
+                                Canvas.Left="15"
+                                Width="2"
+                                Height="25"
+                                Fill="#92b6cc" />
+                            <Rectangle
+                                Canvas.Left="20"
+                                Width="4"
+                                Height="25"
+                                Fill="#92b6cc" />
+                        </Canvas>
+                    </Viewbox>
+                </StackPanel>
+                <TextBox
+                    x:Name="SampleNumber"
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Margin="5,5,0,5"
+                    Padding="5"
+                    Text="{Binding SampleNumber}" />
+                <TextBlock
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Style="{StaticResource TextBlockLabelStyle}"
+                    Text="{Binding Source={x:Static resources:Dictionary.CollectionTime}, StringFormat={}{0}:}" />
+                <TextBox
+                    x:Name="CollectionTime"
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Margin="5,5,0,5"
+                    Padding="5"
+                    Text="{Binding AnalysisDate}" />
+                <TextBlock
+                    Grid.Row="2"
+                    Grid.Column="0"
+                    Style="{StaticResource TextBlockLabelStyle}"
+                    Text="{Binding Source={x:Static resources:Dictionary.Priority}, StringFormat={}{0}:}" />
+                <TextBox
+                    x:Name="Priority"
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    Margin="5,5,0,5"
+                    Padding="5"
+                    Text="{Binding Priority}" />
+                <TextBox
+                    x:Name="Biomaterial"
+                    Grid.Row="3"
+                    Grid.Column="1"
+                    Margin="5,5,0,5"
+                    Padding="5"
+                    Text="{Binding Biomaterial}" />
+                <TextBlock
+                    Grid.Row="3"
+                    Grid.Column="0"
+                    Style="{StaticResource TextBlockLabelStyle}"
+                    Text="{Binding Source={x:Static resources:Dictionary.Biomaterial}, StringFormat={}{0}:}" />
+                <TextBox
+                    x:Name="Department"
+                    Grid.Row="4"
+                    Grid.Column="1"
+                    Margin="5,5,0,5"
+                    Padding="5"
+                    Text="{Binding Department}" />
+                <TextBlock
+                    Grid.Row="4"
+                    Grid.Column="0"
+                    Style="{StaticResource TextBlockLabelStyle}"
+                    Text="{Binding Source={x:Static resources:Dictionary.Department}, StringFormat={}{0}:}" />
+                <TextBox
+                    x:Name="Requested"
+                    Grid.Row="5"
+                    Grid.Column="1"
+                    Margin="5,5,0,5"
+                    Padding="5"
+                    Text="{Binding Requested}" />
+                <TextBlock
+                    Grid.Row="5"
+                    Grid.Column="0"
+                    Style="{StaticResource TextBlockLabelStyle}"
+                    Text="{Binding Source={x:Static resources:Dictionary.Requested}, StringFormat={}{0}:}" />
+                <TextBox
+                    x:Name="ObtainedResults"
+                    Grid.Row="6"
+                    Grid.Column="1"
+                    Margin="5,5,0,5"
+                    Padding="5"
+                    Text="{Binding ObtainedResults}" />
+                <TextBlock
+                    Grid.Row="6"
+                    Grid.Column="0"
+                    Style="{StaticResource TextBlockLabelStyle}"
+                    Text="{Binding Source={x:Static resources:Dictionary.ObtainedResults}, StringFormat={}{0}:}" />
+                <TextBox
+                    x:Name="History"
+                    Grid.Row="7"
+                    Grid.Column="1"
+                    Margin="5,5,0,5"
+                    Padding="5"
+                    Text="{Binding History}" />
+                <TextBlock
+                    Grid.Row="7"
+                    Grid.Column="0"
+                    Style="{StaticResource TextBlockLabelStyle}"
+                    Text="{Binding Source={x:Static resources:Dictionary.History}, StringFormat={}{0}:}" />
+            </Grid>
+        </GroupBox>
+
+    </Grid>
+</UserControl>

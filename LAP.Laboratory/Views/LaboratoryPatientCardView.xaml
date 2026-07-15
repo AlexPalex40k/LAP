@@ -1,0 +1,269 @@
+﻿<UserControl
+    x:Class="LAP.Laboratory.Views.LaboratoryPatientCardView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    xmlns:lex="http://wpflocalizeextension.codeplex.com"
+    lex:ResxLocalizationProvider.DefaultAssembly="LAP.Resources"
+    lex:ResxLocalizationProvider.DefaultDictionary="Dictionary"
+    xmlns:enums="clr-namespace:LAP.Contracts.Enums;assembly=LAP.Contracts"
+    d:DesignHeight="850"
+    d:DesignWidth="1100"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/LAP.Resources;component/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <ObjectDataProvider
+                x:Key="GenderEnum"
+                MethodName="GetValues"
+                ObjectType="{x:Type sys:Enum}">
+                <ObjectDataProvider.MethodParameters>
+                    <x:Type TypeName="enums:Gender" />
+                </ObjectDataProvider.MethodParameters>
+            </ObjectDataProvider>
+        </ResourceDictionary>
+
+    </UserControl.Resources>
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel
+            Grid.Row="0"
+            Margin="10"
+            Orientation="Horizontal">
+            <Button
+                x:Name="BackButton"
+                Width="100"
+                HorizontalAlignment="Left"
+                Command="{Binding BackCommand}"
+                Style="{StaticResource TextLikeButton}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock
+                        Margin="0,0,5,0"
+                        Text="⬅" />
+                    <TextBlock Text="{lex:Loc Back}" />
+                </StackPanel>
+            </Button>
+        </StackPanel>
+        <StackPanel
+            x:Name="SuccessMessagePanel"
+            Grid.Row="0"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Visibility="Collapsed">
+            <TextBlock
+                x:Name="SuccessText"
+                FontSize="18"
+                FontWeight="Bold"
+                Foreground="#92cca8"
+                Opacity="0"
+                Text="{lex:Loc DataSavedText}" />
+        </StackPanel>
+
+        <StackPanel
+            Grid.Row="0"
+            Margin="10"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal">
+            <Button
+                x:Name="SaveButton"
+                Width="110"
+                Margin="10,0,8,0"
+                HorizontalAlignment="Left"
+                Command="{Binding SaveCommand}"
+                Style="{StaticResource TextLikeButton}">
+                <Button.Content>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="💾" Margin="0 0 5 0"/>
+                        <TextBlock Text="{lex:Loc Save}"/>
+                    </StackPanel>
+                </Button.Content>
+            </Button>
+            <Button
+                x:Name="PatientHistoryButton"
+                Width="170"
+                Margin="10,0,0,0"
+                HorizontalAlignment="Left"
+                Command="{Binding ShowPatientHistoryCommand}"
+                Style="{StaticResource TextLikeButton}">
+                <Button.Content>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="📤" Margin="0 0 5 0"/>
+                        <TextBlock Text="{lex:Loc PatientHistory}"/>
+                        </StackPanel>
+                </Button.Content>
+            </Button>
+        </StackPanel>
+
+        <GroupBox
+            Grid.Row="1"
+            Margin="0,10,0,10"
+            Style="{StaticResource FlatGroupBoxStyle}">
+            <GroupBox.Header>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="👤" 
+                               Margin="0 0 5 0"
+                               Style="{StaticResource TextBlockHeaderStyle}"/>
+                    <TextBlock
+                        Style="{StaticResource TextBlockHeaderStyle}"
+                        Text="{lex:Loc PatientData}" />
+                </StackPanel>
+            </GroupBox.Header>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" MinWidth="90" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Style="{StaticResource TextBlockLabelStyle}"
+                    Text="{Binding Source={lex:Loc FullName}, StringFormat={}{0}:}" />
+                <TextBox
+                    x:Name="PatientName"
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Margin="5,5,0,5"
+                    Padding="5"
+                    Text="{Binding PatientName}" />
+
+                <TextBlock
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Style="{StaticResource TextBlockLabelStyle}"
+                    Text="{Binding Source={lex:Loc Gender}, StringFormat={}{0}:}" />
+                <ComboBox
+                    x:Name="Gender"
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Margin="5,5,0,5"
+                    Padding="5"
+                    ItemsSource="{Binding Source={StaticResource GenderEnum}}"
+                    SelectedItem="{Binding Gender}" />
+
+                <TextBlock
+                    Grid.Row="2"
+                    Grid.Column="0"
+                    Style="{StaticResource TextBlockLabelStyle}"
+                    Text="{Binding Source={lex:Loc DateOfBirth}, StringFormat={}{0}:}" />
+                <DatePicker
+                    x:Name="BirthDate"
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    Margin="5,5,0,5"
+                    Padding="5"
+                    SelectedDate="{Binding BirthDate}" />
+
+                <TextBlock
+                    Grid.Row="3"
+                    Grid.Column="0"
+                    Style="{StaticResource TextBlockLabelStyle}"
+                    Text="{Binding Source={lex:Loc City}, StringFormat={}{0}:}" />
+                <TextBox
+                    x:Name="City"
+                    Grid.Row="3"
+                    Grid.Column="1"
+                    Margin="5,5,0,5"
+                    Padding="5"
+                    Text="{Binding City}" />
+
+                <TextBlock
+                    Grid.Row="4"
+                    Grid.Column="0"
+                    Style="{StaticResource TextBlockLabelStyle}"
+                    Text="{Binding Source={lex:Loc Address}, StringFormat={}{0}:}" />
+                <TextBox
+                    x:Name="Address"
+                    Grid.Row="4"
+                    Grid.Column="1"
+                    Margin="5,5,0,5"
+                    Padding="5"
+                    Text="{Binding Address}" />
+
+                <TextBlock
+                    Grid.Row="5"
+                    Grid.Column="0"
+                    Style="{StaticResource TextBlockLabelStyle}"
+                    Text="{Binding Source={lex:Loc Document}, StringFormat={}{0}:}" />
+                <TextBox
+                    x:Name="Document"
+                    Grid.Row="5"
+                    Grid.Column="1"
+                    Margin="5,5,0,5"
+                    Padding="5"
+                    Text="{Binding Document}" />
+            </Grid>
+        </GroupBox>
+
+        <GroupBox
+            Grid.Row="2"
+            Margin="0,0,0,10"
+            Style="{StaticResource FlatGroupBoxStyle}">
+            <GroupBox.Header>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="📞" 
+                               Margin="0 0 5 0"
+                               Style="{StaticResource TextBlockHeaderStyle}"/>
+                    <TextBlock
+                        Style="{StaticResource TextBlockHeaderStyle}"
+                        Text="{lex:Loc Contacts}" />
+                </StackPanel>
+            </GroupBox.Header>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" MinWidth="90" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Style="{StaticResource TextBlockLabelStyle}"
+                    Text="{Binding Source={lex:Loc Phone}, StringFormat={}{0}:}" />
+                <TextBox
+                    x:Name="Phone"
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Margin="5,5,0,5"
+                    Padding="5"
+                    Text="{Binding Phone}" />
+
+                <TextBlock
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Style="{StaticResource TextBlockLabelStyle}"
+                    Text="{Binding Source={lex:Loc Mail}, StringFormat={}{0}:}" />
+                <TextBox
+                    x:Name="Email"
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Margin="5,5,0,5"
+                    Padding="5"
+                    Text="{Binding Email}" />
+            </Grid>
+        </GroupBox>
+    </Grid>
+</UserControl>
