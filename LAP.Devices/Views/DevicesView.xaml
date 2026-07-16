@@ -1,0 +1,452 @@
+﻿<UserControl
+    x:Class="LAP.Devices.Views.DevicesView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:lex="http://wpflocalizeextension.codeplex.com"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewModels="clr-namespace:LAP.Devices.ViewModels"
+    xmlns:views="clr-namespace:LAP.Devices.Views"
+    xmlns:helpers="clr-namespace:LAP.Contracts.Helpers;assembly=LAP.Contracts"
+    d:DataContext="{d:DesignInstance Type=viewModels:DevicesViewModel}"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    lex:ResxLocalizationProvider.DefaultAssembly="LAP.Resources"
+    lex:ResxLocalizationProvider.DefaultDictionary="Dictionary"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <helpers:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+            <helpers:BoolToVisibilityConverterInverted x:Key="BoolToVisibilityConverterInverted" />
+            <ResourceDictionary.MergedDictionaries>
+
+                <ResourceDictionary Source="pack://application:,,,/LAP.Resources;component/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid>
+        <StackPanel
+            Margin="10"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal">
+            <Button
+                x:Name="AddNewDeviceButton"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Click="AddNewDeviceButton_Click"
+                Style="{StaticResource TextLikeButton}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock
+                        Margin="0,0,5,0"
+                        Text="➕" />
+                    <TextBlock Text="{lex:Loc NewDevice}" />
+                </StackPanel>
+            </Button>
+        </StackPanel>
+
+
+        <TextBlock
+            Margin="10"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Style="{StaticResource TextBlockHeaderStyle}"
+            Text="{lex:Loc DeviceList}" />
+
+        <WrapPanel
+            x:Name="DevicesPanel"
+            Margin="35,60,10,10"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top">
+            <ItemsControl ItemsSource="{Binding Devices}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <views:DeviceView DataContext="{Binding}" MaxHeight="250" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </WrapPanel>
+
+        <!--//TODO DeviceView грузится но пустая. заполнить-->
+        <Border
+            x:Name="Overlay"
+            Background="#80FFFFFF"
+            Visibility="Collapsed">
+            <Border.Effect>
+                <BlurEffect Radius="10" />
+            </Border.Effect>
+        </Border>
+
+        <Border
+            x:Name="AddDevicePanel"
+            Width="350"
+            HorizontalAlignment="Right"
+            Background="{StaticResource ExpanderBackgroundBrush}"
+            Visibility="{Binding IsAddDevicePanelVisible, Converter={StaticResource BoolToVisibilityConverter}}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Button
+                    Grid.Row="0"
+                    Margin="10"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    Click="ClosePanel_Click"
+                    Content="✖"
+                    Style="{StaticResource TextLikeButton}" />
+
+                <TextBlock
+                    Grid.Row="0"
+                    Width="230"
+                    Margin="0,10,50,10"
+                    FontSize="16"
+                    FontWeight="Bold"
+                    Foreground="#13353f"
+                    Text="{lex:Loc AddDevice}" />
+
+                <StackPanel
+                    Grid.Row="2"
+                    Margin="10"
+                    Orientation="Horizontal">
+                    <RadioButton
+                        x:Name="NetworkDeviceRadio"
+                        Margin="17,0,10,0"
+                        Checked="DeviceTypeRadioButton_Checked"
+                        Content="{lex:Loc NetworkDevice}"
+                        GroupName="DeviceType"
+                        Visibility="Collapsed" />
+                    <RadioButton
+                        x:Name="UsbDeviceRadio"
+                        Margin="50,0,10,0"
+                        Checked="DeviceTypeRadioButton_Checked"
+                        Content="{lex:Loc UsbDevice}"
+                        GroupName="DeviceType"
+                        Visibility="Collapsed" />
+                </StackPanel>
+
+                <StackPanel
+                    Grid.Row="3"
+                    Margin="10,-10,10,0"
+                    Orientation="Horizontal">
+                    <Button
+                        x:Name="FindDeviceButton"
+                        Width="140"
+                        Height="25"
+                        Margin="10,0,10,0"
+                        Content="{lex:Loc FindDevice}"
+                        Command="{Binding FindDeviceCommand}"
+                    />
+                    <Button
+                        x:Name="AddManuallyButton"
+                        Width="140"
+                        Height="25"
+                        Margin="20,0,10,0"
+                        Click="AddManuallyButton_Click"
+                        Content="{lex:Loc AddManually}" />
+                </StackPanel>
+
+
+                <StackPanel
+                    x:Name="SearchProgressPanel"
+                    Grid.Row="4"
+                    Margin="10,0,10,10"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal"
+                    Visibility="{Binding IsSearching, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <TextBlock
+                        x:Name="SearchText"
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Foreground="#13353f"
+                        Text="{lex:Loc Search}" />
+                    <TextBlock
+                        x:Name="SearchDots"
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Foreground="#13353f"
+                        Text="...">
+                        <TextBlock.Triggers>
+                            <EventTrigger RoutedEvent="Loaded">
+                                <BeginStoryboard>
+                                    <Storyboard RepeatBehavior="Forever">
+                                        <StringAnimationUsingKeyFrames Storyboard.TargetProperty="Text">
+                                            <DiscreteStringKeyFrame
+                                                KeyTime="0:0:0"
+                                                Value="." />
+                                            <DiscreteStringKeyFrame
+                                                KeyTime="0:0:0.5"
+                                                Value=".." />
+                                            <DiscreteStringKeyFrame
+                                                KeyTime="0:0:1"
+                                                Value="..." />
+                                            <DiscreteStringKeyFrame
+                                                KeyTime="0:0:1.5"
+                                                Value="" />
+                                        </StringAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                        </TextBlock.Triggers>
+                    </TextBlock>
+                </StackPanel>
+
+                <ListBox
+                    x:Name="FoundDevicesListBox"
+                    Grid.Row="4"
+                    Margin="10"
+                    Padding="5"
+                    Background="Transparent"
+                    BorderBrush="{StaticResource BackgroundBrush}"
+                    ScrollViewer.VerticalScrollBarVisibility="Auto"
+                    Visibility="{Binding IsSearching, Converter={StaticResource BoolToVisibilityConverterInverted}}"
+                    ItemsSource="{Binding FoundDevices, Mode=TwoWay, NotifyOnSourceUpdated=True}">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Margin" Value="0,5" />
+                            <Setter Property="Padding" Value="10" />
+                            <Setter Property="Background" Value="Transparent" />
+                            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+                            <Setter Property="BorderThickness" Value="1" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Border
+                                            Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                            CornerRadius="4">
+                                            <ContentPresenter Margin="{TemplateBinding Padding}" />
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="FontSize" Value="14" />
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    FontSize="14"
+                                    FontWeight="Bold"
+                                    Foreground="{StaticResource PrimaryBrush}"
+                                    Text="{Binding Name}" />
+                                <TextBlock
+                                    FontSize="14"
+                                    Foreground="{StaticResource PrimaryBrush}"
+                                    Text=" - " />
+                                <TextBlock
+                                    FontSize="14"
+                                    Foreground="{StaticResource PrimaryBrush}"
+                                    Text="{Binding ConnectionType}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+
+                <!--Manually-->
+                <StackPanel
+                    x:Name="NetworkFields"
+                    Grid.Row="4"
+                    Margin="10"
+                    Visibility="Collapsed">
+                    <TextBlock
+                        Margin="0,0,0,8"
+                        VerticalAlignment="Center"
+                        FontWeight="Bold"
+                        Foreground="{StaticResource PrimaryBrush}"
+                        Text="{Binding Source={lex:Loc DeviceName}, StringFormat={}{0}:}" />
+                    <TextBox
+                        x:Name="NetworkDeviceName"
+                        Margin="0,0,0,10" />
+
+                    <TextBlock
+                        Margin="0,10,0,8"
+                        FontWeight="Bold"
+                        Foreground="{StaticResource PrimaryBrush}"
+                        Text="{Binding Source={lex:Loc DeviceType}, StringFormat={}{0}:}" />
+                    <ComboBox
+                        x:Name="NetworkDeviceTypeComboBox"
+                        Margin="0,0,0,10"
+                        ItemsSource="{Binding AllDeviceTypes}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <TextBlock
+                        Margin="0,0,0,8"
+                        VerticalAlignment="Center"
+                        FontWeight="Bold"
+                        Foreground="{StaticResource PrimaryBrush}"
+                        Text="{Binding Source={lex:Loc IPAddress}, StringFormat={}{0}:}" />
+                    <TextBox
+                        x:Name="IpAddress"
+                        Margin="0,0,0,10" />
+
+                    <TextBlock
+                        Margin="0,0,0,8"
+                        VerticalAlignment="Center"
+                        FontWeight="Bold"
+                        Foreground="{StaticResource PrimaryBrush}"
+                        Text="{Binding Source={lex:Loc Port}, StringFormat={}{0}:}" />
+                    <TextBox
+                        x:Name="Port"
+                        Margin="0,0,0,10" />
+                </StackPanel>
+
+                <StackPanel
+                    x:Name="UsbFields"
+                    Grid.Row="4"
+                    Margin="10"
+                    Visibility="Collapsed">
+                    <TextBlock
+                        Margin="0,0,0,8"
+                        VerticalAlignment="Center"
+                        FontWeight="Bold"
+                        Foreground="{StaticResource PrimaryBrush}"
+                        Text="{Binding Source={lex:Loc DeviceName}, StringFormat={}{0}:}" />
+                    <TextBox
+                        x:Name="UsbDeviceName"
+                        Margin="0,0,0,10" />
+
+                    <TextBlock
+                        Margin="0,10,0,8"
+                        FontWeight="Bold"
+                        Foreground="{StaticResource PrimaryBrush}"
+                        Text="{Binding Source={lex:Loc DeviceType}, StringFormat={}{0}:}" />
+                    <ComboBox
+                        x:Name="UsbDeviceTypeComboBox"
+                        Margin="0,0,0,10"
+                        ItemsSource="{Binding AllDeviceTypes}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <TextBlock
+                        Margin="0,0,0,8"
+                        FontWeight="Bold"
+                        Foreground="{StaticResource PrimaryBrush}"
+                        Text="{Binding Source={lex:Loc UsbPort}, StringFormat={}{0}:}" />
+                    <ComboBox
+                        x:Name="UsbPort"
+                        Margin="0,0,0,10">
+                        <ComboBoxItem Content="COM1" />
+                        <ComboBoxItem Content="COM2" />
+                        <ComboBoxItem Content="COM3" />
+                    </ComboBox>
+
+                    <TextBlock
+                        Margin="0,0,0,8"
+                        FontWeight="Bold"
+                        Foreground="{StaticResource PrimaryBrush}"
+                        Text="{Binding Source={lex:Loc BaudRate}, StringFormat={}{0}:}" />
+                    <ComboBox
+                        x:Name="BaudRate"
+                        Margin="0,0,0,10">
+                        <ComboBoxItem Content="9600" />
+                        <ComboBoxItem Content="19200" />
+                        <ComboBoxItem Content="38400" />
+                        <ComboBoxItem Content="115200" />
+                    </ComboBox>
+
+                    <TextBlock
+                        Margin="0,0,0,8"
+                        FontWeight="Bold"
+                        Foreground="{StaticResource PrimaryBrush}"
+                        Text="{Binding Source={lex:Loc DataBits}, StringFormat={}{0}:}" />
+                    <ComboBox
+                        x:Name="DataBits"
+                        Margin="0,0,0,10">
+                        <ComboBoxItem Content="7" />
+                        <ComboBoxItem Content="8" />
+                    </ComboBox>
+
+                    <TextBlock
+                        Margin="0,0,0,8"
+                        FontWeight="Bold"
+                        Foreground="{StaticResource PrimaryBrush}"
+                        Text="{Binding Source={lex:Loc Parity}, StringFormat={}{0}:}" />
+                    <ComboBox
+                        x:Name="Parity"
+                        Margin="0,0,0,10">
+                        <ComboBoxItem Content="None" />
+                        <ComboBoxItem Content="Even" />
+                        <ComboBoxItem Content="Odd" />
+                    </ComboBox>
+
+                    <TextBlock
+                        Margin="0,0,0,8"
+                        FontWeight="Bold"
+                        Foreground="{StaticResource PrimaryBrush}"
+                        Text="{Binding Source={lex:Loc StopBits}, StringFormat={}{0}:}" />
+                    <ComboBox
+                        x:Name="StopBits"
+                        Margin="0,0,0,10">
+                        <ComboBoxItem Content="1" />
+                        <ComboBoxItem Content="2" />
+                    </ComboBox>
+
+                    <TextBlock
+                        Margin="0,0,0,8"
+                        FontWeight="Bold"
+                        Foreground="{StaticResource PrimaryBrush}"
+                        Text="{Binding Source={lex:Loc FlowControl}, StringFormat={}{0}:}" />
+                    <ComboBox
+                        x:Name="FlowControl"
+                        Margin="0,0,0,10">
+                        <ComboBoxItem Content="None" />
+                        <ComboBoxItem Content="RTS/CTS" />
+                        <ComboBoxItem Content="XON/XOFF" />
+                    </ComboBox>
+                </StackPanel>
+                <StackPanel
+                    x:Name="SuccessMessagePanel"
+                    Grid.Row="4"
+                    Margin="0,0,0,50"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Bottom"
+                    Visibility="Collapsed">
+                    <TextBlock
+                        x:Name="SuccessText"
+                        FontSize="18"
+                        FontWeight="Bold"
+                        Foreground="#92cca8"
+                        Opacity="0"
+                        Text="{lex:Loc DataSavedText}" />
+                </StackPanel>
+                <Button
+                    x:Name="SaveButton"
+                    Grid.Row="4"
+                    Width="90"
+                    Height="22"
+                    Margin="10"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Bottom"
+                    Click="SaveDevice_Click"
+                    Content="{lex:Loc Add}"
+                    Command="{Binding SaveDeviceCommand}"/>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
