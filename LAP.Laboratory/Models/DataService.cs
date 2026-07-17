@@ -1,111 +1,118 @@
-﻿using System.Collections.ObjectModel;
+﻿using LAP.Resources;
+using System.Collections.ObjectModel;
 using System.IO;
 using System.Text.Json;
-using LAP.Resources;
 
 namespace LAP.Laboratory.Models
 {
     public static class DataService
     {
-        private static ObservableCollection<PatientData> _patients;
-        private static ObservableCollection<SampleData> _samples;
-        private static ObservableCollection<LaboratoryResearch> _researchAnalyses;
-        private static ObservableCollection<Device> _devices;
+        private static Task? _initializationTask;
 
         /// <summary>
         /// Коллекция доступных устройств лаборатории.
         /// </summary>
-        public static ObservableCollection<Device> Devices
-        {
-            get
-            {
-                if (_devices == null)
-                {
-                    _devices = LoadData<Device>(TestData.DeviceDataFile);
-                }
-
-                return _devices;
-            }
-        }
+        public static ObservableCollection<Device> Devices { get; } = new();
 
         /// <summary>
         /// Коллекция зарегистрированных пациентов.
         /// </summary>
-        public static ObservableCollection<PatientData> Patients
-        {
-            get
-            {
-                if (_patients == null)
-                {
-                    _patients = LoadData<PatientData>(TestData.AllPatientsFile);
-                }
-
-                return _patients;
-            }
-        }
+        public static ObservableCollection<PatientData> Patients { get; } = new();
 
         /// <summary>
         /// Коллекция образцов, доступных для анализа.
         /// </summary>
-        public static ObservableCollection<SampleData> Samples
-        {
-            get
-            {
-                if (_samples == null)
-                {
-                    _samples = LoadData<SampleData>(TestData.SampleDataFile);
-                }
+        public static ObservableCollection<SampleData> Samples { get; } = new();
 
-                return _samples;
-            }
+        /// <summary>
+        /// Коллекция лабораторных исследований.
+        /// </summary>
+        public static ObservableCollection<LaboratoryResearch> ResearchAnalyses { get; } = new();
+
+        /// <summary>
+        /// Загружает тестовые данные из JSON-файлов.
+        /// </summary>
+        public static Task InitializeAsync()
+        {
+            return _initializationTask ??= LoadDataAsync();
         }
 
-        private static ObservableCollection<T> LoadData<T>(string filePath) where T : new()
+        private static async Task LoadDataAsync()
         {
-            if (File.Exists(filePath))
-            {
-                string json = File.ReadAllText(filePath);
-                return JsonSerializer.Deserialize<ObservableCollection<T>>(json) ?? new ObservableCollection<T>();
-            }
+            await TestData.LoadFromFileAsync(
+                Patients,
+                TestData.AllPatientsFile);
 
-            return new ObservableCollection<T>();
+            await TestData.LoadFromFileAsync(
+                Samples,
+                TestData.SampleDataFile);
+
+            await TestData.LoadFromFileAsync(
+                ResearchAnalyses,
+                TestData.ResearchAnalysisFile);
+
+            await TestData.LoadFromFileAsync(
+                Devices,
+                TestData.DeviceDataFile);
         }
 
-        public static void SavePatients()
+        //TODO
+        public static async Task SavePatientsAsync()
         {
-            SaveData(TestData.AllPatientsFile, _patients);
+            await SaveDataAsync(TestData.AllPatientsFile, Patients);
         }
 
-        public static void SaveSamples()
+        public static async Task SaveSamplesAsync()
         {
-            SaveData(TestData.SampleDataFile, _samples);
+            await SaveDataAsync(TestData.SampleDataFile, Samples);
         }
 
-        public static void SaveResearchAnalyses()
+        public static async Task SaveResearchAnalysesAsync()
         {
-            SaveData(TestData.ResearchAnalysisFile, _researchAnalyses);
+            await SaveDataAsync(
+                TestData.ResearchAnalysisFile,
+                ResearchAnalyses);
         }
 
-        public static void SaveDevices()
+        public static async Task SaveDevicesAsync()
         {
-            SaveData(TestData.DeviceDataFile, _devices);
+            await SaveDataAsync(TestData.DeviceDataFile, Devices);
         }
 
-        public static void AddDevice(Device device)
+        public static async Task AddDeviceAsync(Device device)
         {
-            if (device == null)
-            {
-                throw new ArgumentNullException(nameof(device));
-            }
+            ArgumentNullException.ThrowIfNull(device);
 
             Devices.Add(device);
-            SaveDevices();
+
+            await SaveDevicesAsync();
         }
 
-        private static void SaveData<T>(string filePath, ObservableCollection<T> data)
+        private static async Task SaveDataAsync<T>(
+            string fileName,
+            ObservableCollection<T> data)
         {
-            string json = JsonSerializer.Serialize(data, new JsonSerializerOptions { WriteIndented = true });
-            File.WriteAllText(filePath, json);
+            string filePath = TestData.GetFilePath(fileName);
+
+            string? directory = Path.GetDirectoryName(filePath);
+
+            if (!string.IsNullOrWhiteSpace(directory))
+            {
+                Directory.CreateDirectory(directory);
+            }
+
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Converters =
+                {
+                    new System.Text.Json.Serialization.JsonStringEnumConverter()
+                }
+            };
+
+            string json = JsonSerializer.Serialize(data, options);
+
+            await File.WriteAllTextAsync(filePath, json);
         }
     }
 }
