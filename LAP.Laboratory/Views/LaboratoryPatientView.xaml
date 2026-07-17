@@ -3,12 +3,14 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:enums="clr-namespace:LAP.Contracts.Enums;assembly=LAP.Contracts"
+    xmlns:lex="http://wpflocalizeextension.codeplex.com"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+    xmlns:viewModels="clr-namespace:LAP.Laboratory.ViewModels"
+    d:DataContext="{d:DesignInstance Type=viewModels:LaboratoryPatientViewModel}"
     d:DesignHeight="850"
     d:DesignWidth="1100"
-    xmlns:lex="http://wpflocalizeextension.codeplex.com"
     lex:ResxLocalizationProvider.DefaultAssembly="LAP.Resources"
     lex:ResxLocalizationProvider.DefaultDictionary="Dictionary"
     mc:Ignorable="d">
@@ -47,7 +49,7 @@
                 Margin="0,0,10,0"
                 HorizontalAlignment="Left"
                 Command="{Binding BackCommand}"
-                Style="{StaticResource TextLikeButton}" >
+                Style="{StaticResource TextLikeButton}">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock
                         Margin="0,0,5,0"
@@ -218,18 +220,19 @@
                             Style="{StaticResource TextBlockHeaderStyle}"
                             Text="{lex:Loc PatientData}" />
                     </StackPanel>
-
                     <Grid
                         Grid.Column="1"
                         Margin="0"
                         HorizontalAlignment="Right">
+
                         <TextBox
                             x:Name="SearchBox"
                             Width="180"
                             Height="25"
                             FontSize="11"
                             FontWeight="Normal"
-                            TextChanged="SearchBox_TextChanged" />
+                            Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+
                         <TextBlock
                             Margin="5,0,0,0"
                             HorizontalAlignment="Left"
@@ -239,15 +242,18 @@
                             Foreground="Gray"
                             IsHitTestVisible="False"
                             Text="{Binding Source={lex:Loc Search}, StringFormat={}{0}...}">
+
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock">
                                     <Setter Property="Visibility" Value="Collapsed" />
+
                                     <Style.Triggers>
                                         <DataTrigger
                                             Binding="{Binding Text, ElementName=SearchBox}"
                                             Value="">
                                             <Setter Property="Visibility" Value="Visible" />
                                         </DataTrigger>
+
                                         <DataTrigger
                                             Binding="{Binding Text, ElementName=SearchBox}"
                                             Value="{x:Null}">
@@ -257,6 +263,27 @@
                                 </Style>
                             </TextBlock.Style>
                         </TextBlock>
+
+                        <Popup
+                            Width="{Binding ActualWidth, ElementName=SearchBox}"
+                            AllowsTransparency="True"
+                            IsOpen="{Binding IsSearchPopupOpen}"
+                            Placement="Bottom"
+                            PlacementTarget="{Binding ElementName=SearchBox}"
+                            StaysOpen="False">
+
+                            <Border
+                                Background="White"
+                                BorderBrush="Gray"
+                                BorderThickness="1">
+
+                                <ListBox
+                                    MaxHeight="250"
+                                    DisplayMemberPath="PatientName"
+                                    ItemsSource="{Binding FilteredPatients}"
+                                    SelectedItem="{Binding SelectedPatient, Mode=TwoWay}" />
+                            </Border>
+                        </Popup>
                     </Grid>
                 </Grid>
             </GroupBox.Header>
@@ -306,12 +333,11 @@
                     Grid.Column="0"
                     Style="{StaticResource TextBlockLabelStyle}"
                     Text="{Binding Source={lex:Loc DateOfBirth}, StringFormat={}{0}:}" />
-                <DatePicker  
-                             x:Name="BirthDate"
-                             Grid.Row="2"
-                             Grid.Column="1"
-                             SelectedDate="{Binding PatientData.BirthDate}">
-                </DatePicker>
+                <DatePicker
+                    x:Name="BirthDate"
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    SelectedDate="{Binding PatientData.BirthDate}" />
 
                 <TextBlock
                     Grid.Row="3"

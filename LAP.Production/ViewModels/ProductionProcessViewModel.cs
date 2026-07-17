@@ -17,7 +17,7 @@ public class ProductionProcessViewModel : BaseViewModel, IProductionProcessViewM
         AddNewProcessCommand = addNewProcessCommand;
         Processes = new ObservableCollection<ProcessDataViewModel>();
 
-        LoadData();
+        LoadDataAsync();
 
         _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
         _timer.Tick += timerOnTick;
@@ -28,7 +28,7 @@ public class ProductionProcessViewModel : BaseViewModel, IProductionProcessViewM
 
     public ObservableCollection<ProcessDataViewModel> Processes { get; }
 
-    private async void LoadData()
+    private async void LoadDataAsync()
     {
         var raw = new ObservableCollection<ProcessData>();
         await TestData.LoadFromFileAsync(raw);

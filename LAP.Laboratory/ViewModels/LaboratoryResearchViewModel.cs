@@ -1,12 +1,9 @@
 ﻿using LAP.Laboratory.Models;
-using LAP.Resources;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Text.Json;
-using System.Windows;
 using System.Windows.Input;
 using LAP.Contracts.Modules.LAP.Laboratory;
-using System.Text.Json.Serialization;
 
 namespace LAP.Laboratory.ViewModels
 {
@@ -21,8 +18,6 @@ namespace LAP.Laboratory.ViewModels
             AddNewPatientCommand = addNewPatientCommand;
             ShowPatientCardCommand = showPatientCardCommand;
             ShowResearchResultCommand = showResearchResultCommand;
-
-            LoadResearchAnalysesAsync().ConfigureAwait(ConfigureAwaitOptions.None).GetAwaiter();
         }
 
         public ICommand AddNewAnalysisCommand { get; }
@@ -30,56 +25,13 @@ namespace LAP.Laboratory.ViewModels
         public ICommand ShowPatientCardCommand { get; }
         public ICommand ShowResearchResultCommand { get; }
 
-        public ObservableCollection<PatientData> PatientCollection { get; set; } = new();
-        public ObservableCollection<LaboratoryResearch> ResearchAnalysisCollection { get; set; } = new();
+        public ObservableCollection<PatientData> PatientCollection =>
+            DataService.Patients;
 
-        private async Task LoadResearchAnalysesAsync()
-        {
-            string researchAnalysisPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, TestData.TestDirectory, TestData.ResearchAnalysisFile);
-            if (File.Exists(researchAnalysisPath))
-            {
-                await LoadFromFileAsync(researchAnalysisPath, ResearchAnalysisCollection);
-            }
+        public ObservableCollection<LaboratoryResearch> ResearchAnalysisCollection =>
+            DataService.ResearchAnalyses;
 
-            string allPatientsPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, TestData.TestDirectory, TestData.AllPatientsFile);
-            if (File.Exists(allPatientsPath))
-            {
-                await LoadFromFileAsync(allPatientsPath, PatientCollection);
-            }
-        }
-
-        private async Task LoadFromFileAsync<T>(string filePath, ObservableCollection<T> collection) where T : class
-        {
-            string json = await File.ReadAllTextAsync(filePath);
-            try
-            {
-                var options = new JsonSerializerOptions
-                {
-                    Converters = { new JsonStringEnumConverter() }
-                };
-                var data = JsonSerializer.Deserialize<List<T>>(json, options);
-
-                collection.Clear();
-
-                foreach (var item in data)
-                {
-                    collection.Add(item);
-                }
-            }
-            catch (Exception e)
-            {
-                MessageBox.Show(
-                    $"Ошибка при загрузке данных Json:\n {e.Message}",
-                    "Ошибка",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Error);
-
-                throw;
-            }
-
-        }
-
-        /// <summary>
+     /// <summary>
         /// Сохраняет данные в формате json.
         /// Note. Оставлено как напоминание о желательной реализации.
         /// </summary>

@@ -1,7 +1,4 @@
-﻿using System.Windows;
-using System.Windows.Controls;
-using LAP.Laboratory.Models;
-using LAP.Resources;
+﻿using System.Windows.Controls;
 
 namespace LAP.Laboratory.Views
 {
