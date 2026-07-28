@@ -1,95 +1,156 @@
-﻿using System.Collections.ObjectModel;
+using Microsoft.EntityFrameworkCore;
+using System.Collections.ObjectModel;
 using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Windows;
 
-namespace LAP.Resources
+namespace LAP.Resources;
+
+public static class TestData
 {
-    public static class TestData
+    public const string AllPatientsFile = "AllPatients";
+    public const string SampleDataFile = "SampleData";
+    public const string ResearchAnalysisFile = "LaboratoryResearch";
+    public const string DeviceDataFile = "DeviceData";
+    public const string ResearchResultsFile = "ResearchResults";
+    public const string ProcessDataFile = "ProcessData";
+    public const string ReportSectionsFile = "ReportSections";
+    public const string WarehouseProductionFile = "WarehouseProduction";
+    public const string WarehouseProcurementFile = "WarehouseProcurement";
+
+    public const string TestDirectory = "TestData";
+    public const string DatabaseFile = "TestData.db";
+
+    private static readonly JsonSerializerOptions SerializerOptions = new()
     {
-        public const string AllPatientsFile = "AllPatients.json";
-        public const string SampleDataFile = "SampleData.json";
-        public const string ResearchAnalysisFile = "LaboratoryResearch.json";
-        public const string DeviceDataFile = "DeviceData.json";
-        public const string ResearchResultsFile = "ResearchResults.json";
-        public const string ProcessDataFile = "ProcessData.json";
-        public const string ReportSectionsFile = "ReportSections.json";
-        public const string WarehouseProductionFile = "WarehouseProduction.json";
-        public const string WarehouseProcurementFile = "WarehouseProcurement.json";
-
-        public const string TestDirectory = "TestData";
-
-        public static string GetFilePath(string fileName)
+        PropertyNameCaseInsensitive = true,
+        Converters =
         {
-            return Path.Combine(
-                AppDomain.CurrentDomain.BaseDirectory,
-                TestDirectory,
-                fileName);
+            new JsonStringEnumConverter()
         }
+    };
 
-        public static Task LoadFromFileAsync<T>(
-            ObservableCollection<T> collection)
-            where T : class
+    public static string GetDatabasePath()
+    {
+        return Path.Combine(
+            AppDomain.CurrentDomain.BaseDirectory,
+            TestDirectory,
+            DatabaseFile);
+    }
+
+    public static Task LoadFromFileAsync<T>(
+        ObservableCollection<T> collection)
+        where T : class
+    {
+        return LoadFromFileAsync(collection, ProcessDataFile);
+    }
+
+    public static async Task LoadFromFileAsync<T>(
+        ObservableCollection<T> collection,
+        string dataSet)
+        where T : class
+    {
+        ArgumentNullException.ThrowIfNull(collection);
+        ArgumentException.ThrowIfNullOrWhiteSpace(dataSet);
+
+        try
         {
-            return LoadFromFileAsync(collection, ProcessDataFile);
-        }
+            await using var context = CreateContext();
+            await EnsureDatabaseCreatedAsync(context);
 
-        public static async Task LoadFromFileAsync<T>(
-            ObservableCollection<T> collection,
-            string fileName)
-            where T : class
-        {
-            ArgumentNullException.ThrowIfNull(collection);
+            List<string> payloads = await context.Records
+                .AsNoTracking()
+                .Where(record => record.DataSet == dataSet)
+                .OrderBy(record => record.Position)
+                .Select(record => record.Payload)
+                .ToListAsync();
 
-            string filePath = GetFilePath(fileName);
+            collection.Clear();
 
-            await DeserializeAsync(collection, filePath);
-        }
-
-        private static async Task DeserializeAsync<T>(
-            ObservableCollection<T> collection,
-            string filePath)
-            where T : class
-        {
-            try
+            foreach (string payload in payloads)
             {
-                if (!File.Exists(filePath))
-                {
-                    collection.Clear();
-                    return;
-                }
+                T? item = JsonSerializer.Deserialize<T>(
+                    payload,
+                    SerializerOptions);
 
-                string json = await File.ReadAllTextAsync(filePath);
-
-                var options = new JsonSerializerOptions
-                {
-                    Converters =
-                    {
-                        new JsonStringEnumConverter()
-                    }
-                };
-
-                var data = JsonSerializer.Deserialize<List<T>>(json, options)
-                           ?? new List<T>();
-
-                collection.Clear();
-
-                foreach (T item in data)
+                if (item is not null)
                 {
                     collection.Add(item);
                 }
             }
-            catch (Exception e)
-            {
-                MessageBox.Show(
-                    $"{Dictionary.Deserialization_error}:\n{e.Message}",
-                    Dictionary.Error,
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Error);
-
-                throw;
-            }
         }
+        catch (Exception e)
+        {
+            ShowDatabaseError(e);
+            throw;
+        }
+    }
+
+    public static async Task SaveAsync<T>(
+        IEnumerable<T> data,
+        string dataSet)
+        where T : class
+    {
+        ArgumentNullException.ThrowIfNull(data);
+        ArgumentException.ThrowIfNullOrWhiteSpace(dataSet);
+
+        try
+        {
+            await using var context = CreateContext();
+            await EnsureDatabaseCreatedAsync(context);
+
+            List<TestDataRecord> existingRecords = await context.Records
+                .Where(record => record.DataSet == dataSet)
+                .ToListAsync();
+
+            context.Records.RemoveRange(existingRecords);
+
+            int position = 0;
+            foreach (T item in data)
+            {
+                context.Records.Add(new TestDataRecord
+                {
+                    DataSet = dataSet,
+                    Position = position++,
+                    Payload = JsonSerializer.Serialize(item, SerializerOptions)
+                });
+            }
+
+            await context.SaveChangesAsync();
+        }
+        catch (Exception e)
+        {
+            ShowDatabaseError(e);
+            throw;
+        }
+    }
+
+    private static TestDataContext CreateContext()
+    {
+        string databasePath = GetDatabasePath();
+        Directory.CreateDirectory(Path.GetDirectoryName(databasePath)!);
+        return new TestDataContext(databasePath);
+    }
+
+    private static async Task EnsureDatabaseCreatedAsync(
+        TestDataContext context)
+    {
+        bool databaseWasCreated = await context.Database.EnsureCreatedAsync();
+
+        if (databaseWasCreated)
+        {
+            context.Records.AddRange(TestDataSeed.CreateRecords());
+            await context.SaveChangesAsync();
+        }
+    }
+
+    private static void ShowDatabaseError(Exception exception)
+    {
+        MessageBox.Show(
+            $"{Dictionary.Deserialization_error}:\n{exception.Message}",
+            Dictionary.Error,
+            MessageBoxButton.OK,
+            MessageBoxImage.Error);
     }
 }

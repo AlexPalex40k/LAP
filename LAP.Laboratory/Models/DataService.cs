@@ -1,7 +1,5 @@
 ﻿using LAP.Resources;
 using System.Collections.ObjectModel;
-using System.IO;
-using System.Text.Json;
 
 namespace LAP.Laboratory.Models
 {
@@ -30,7 +28,7 @@ namespace LAP.Laboratory.Models
         public static ObservableCollection<LaboratoryResearch> ResearchAnalyses { get; } = new();
 
         /// <summary>
-        /// Загружает тестовые данные из JSON-файлов.
+        /// Загружает тестовые данные из SQLite.
         /// </summary>
         public static Task InitializeAsync()
         {
@@ -59,24 +57,24 @@ namespace LAP.Laboratory.Models
         //TODO
         public static async Task SavePatientsAsync()
         {
-            await SaveDataAsync(TestData.AllPatientsFile, Patients);
+            await TestData.SaveAsync(Patients, TestData.AllPatientsFile);
         }
 
         public static async Task SaveSamplesAsync()
         {
-            await SaveDataAsync(TestData.SampleDataFile, Samples);
+            await TestData.SaveAsync(Samples, TestData.SampleDataFile);
         }
 
         public static async Task SaveResearchAnalysesAsync()
         {
-            await SaveDataAsync(
-                TestData.ResearchAnalysisFile,
-                ResearchAnalyses);
+            await TestData.SaveAsync(
+                ResearchAnalyses,
+                TestData.ResearchAnalysisFile);
         }
 
         public static async Task SaveDevicesAsync()
         {
-            await SaveDataAsync(TestData.DeviceDataFile, Devices);
+            await TestData.SaveAsync(Devices, TestData.DeviceDataFile);
         }
 
         public static async Task AddDeviceAsync(Device device)
@@ -88,31 +86,5 @@ namespace LAP.Laboratory.Models
             await SaveDevicesAsync();
         }
 
-        private static async Task SaveDataAsync<T>(
-            string fileName,
-            ObservableCollection<T> data)
-        {
-            string filePath = TestData.GetFilePath(fileName);
-
-            string? directory = Path.GetDirectoryName(filePath);
-
-            if (!string.IsNullOrWhiteSpace(directory))
-            {
-                Directory.CreateDirectory(directory);
-            }
-
-            var options = new JsonSerializerOptions
-            {
-                WriteIndented = true,
-                Converters =
-                {
-                    new System.Text.Json.Serialization.JsonStringEnumConverter()
-                }
-            };
-
-            string json = JsonSerializer.Serialize(data, options);
-
-            await File.WriteAllTextAsync(filePath, json);
-        }
     }
 }

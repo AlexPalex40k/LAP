@@ -4,8 +4,6 @@ using LAP.Contracts.Helpers;
 using LAP.Contracts.Modules.LAP.Devices;
 using LAP.Resources;
 using System.Collections.ObjectModel;
-using System.IO;
-using System.Text.Json;
 using System.Windows;
 using System.Windows.Input;
 using LAP.Devices.Models;
@@ -29,7 +27,7 @@ namespace LAP.Devices.ViewModels
             //SaveDeviceCommand = new RelayCommand(_ => OnSaveDevice(), _ => CanSaveDevice());
             DeleteDeviceCommand = new RelayCommand(OnDeleteDevice);
 
-            LoadDevices();
+            _ = LoadDevicesAsync();
         }
         public string DictionaryModuleHeader { get; set; }
         public string ModuleIcon { get; set; }
@@ -143,21 +141,25 @@ namespace LAP.Devices.ViewModels
         }
 
         /// <summary>
-        /// считываем JSON
+        /// Загружает устройства из SQLite.
         /// </summary>
-        private void LoadDevices()
+        private async Task LoadDevicesAsync()
         {
-            string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, TestData.TestDirectory, TestData.DeviceDataFile);
-            if (!File.Exists(path))
-            {
-                return;
-            }
+            var devices = new ObservableCollection<Device>();
 
-            var json = File.ReadAllText(path);
-            var devices = JsonSerializer.Deserialize<List<Device>>(json) ?? new List<Device>();
-            foreach (var device in devices)
+            await TestData.LoadFromFileAsync(
+                devices,
+                TestData.DeviceDataFile);
+
+            Devices.Clear();
+
+            foreach (Device device in devices)
             {
-                var deviceVm = _deviceViewModelFactory.Create(device, DeleteDeviceCommand);
+                UiBinding<IDeviceViewModel> deviceVm =
+                    _deviceViewModelFactory.Create(
+                        device,
+                        DeleteDeviceCommand);
+
                 Devices.Add(deviceVm);
             }
         }

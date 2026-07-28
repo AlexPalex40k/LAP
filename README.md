@@ -27,7 +27,7 @@ LightBuilder (фильтрация вывода по модулям)
 - Исходная папка `net8.0-windows` не изменяется.
 
 Тестовые данные
-- Все демонстрационные данные подгружаются из JSON‑файлов в `LAP.Resources/TestData` через `TestData.LoadFromFileAsync(...)`.
+- При первом запуске SQLite-база `TestData/TestData.db` создаётся автоматически и заполняется начальными данными из класса `TestDataSeed`. При следующих запусках существующая база используется без повторного заполнения.
 - Производство: `ProcessData.json`.
 - Склад: `WarehouseProduction.json`, `WarehouseProcurement.json`.
 - Отчётность: `ReportSections.json`.
@@ -71,7 +71,7 @@ LightBuilder (module‑filtered output)
 - The original `net8.0-windows` folder remains untouched.
 
 Test data
-- Demo data loads from JSON files in `LAP.Resources/TestData` via `TestData.LoadFromFileAsync(...)`.
+- On first launch, `TestData/TestData.db` is created and seeded from `TestDataSeed`; subsequent launches reuse the existing database without reseeding.
 - Production: `ProcessData.json`.
 - Warehouse: `WarehouseProduction.json`, `WarehouseProcurement.json`.
 - Reporting: `ReportSections.json`.
